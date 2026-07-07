@@ -1,0 +1,3 @@
+## 2026-07-07 - [Jetpack Compose Radio Button Accessibility]
+**Learning:** [When implementing a RadioButton inside a Row where the entire Row is clickable, screen readers may not correctly identify the touch target as a selectable radio button if Modifier.clickable is used on the Row instead of Modifier.selectable.]
+**Action:** [Use Modifier.selectable(role = Role.RadioButton) on the parent Row and set the nested RadioButton's onClick to null. This ensures screen readers correctly identify the entire row's touch target as a selectable radio button.]
