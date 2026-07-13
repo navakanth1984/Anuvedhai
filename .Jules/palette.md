@@ -1,0 +1,3 @@
+## 2026-07-13 - Jetpack Compose Radio Button Accessibility Touch Targets
+**Learning:** Using `Modifier.clickable` on a parent layout and an active `onClick` on a nested `RadioButton` causes screen readers to misinterpret the composite element, creating multiple focusable elements instead of a unified touch target with semantic meaning.
+**Action:** Always use `Modifier.selectable(..., role = Role.RadioButton)` on the parent layout (e.g., `Row`) and set the nested `RadioButton`'s `onClick` to `null`. This ensures the entire area is identified semantically as a single radio button with the correct state (selected/unselected) for screen readers.
