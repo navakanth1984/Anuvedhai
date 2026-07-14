@@ -1,0 +1,3 @@
+## 2024-05-19 - [Jetpack Compose RadioButton Accessibility]
+**Learning:** [Screen readers do not intuitively treat rows with nested RadioButtons and Text fields as single interactive elements when using standard `clickable` modifiers. This forces users to navigate multiple times to interact with a single logical option.]
+**Action:** [Use `Modifier.selectable(role = Role.RadioButton)` on the parent `Row` and set the nested `RadioButton`'s `onClick` parameter to `null`. This groups the entire row into a single semantic radio button touch target that screen readers can correctly identify and announce.]
