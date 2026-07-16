@@ -12,6 +12,8 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -409,22 +411,22 @@ fun TranslationScreen(viewModel: TranslationViewModel) {
                                 val ttsGender by viewModel.sarvamTtsSpeakerGender.collectAsState()
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.clickable { viewModel.sarvamTtsSpeakerGender.value = "Male" }
+                                    modifier = Modifier.selectable(selected = ttsGender == "Male", onClick = { viewModel.sarvamTtsSpeakerGender.value = "Male" }, role = Role.RadioButton)
                                 ) {
                                     RadioButton(
                                         selected = ttsGender == "Male",
-                                        onClick = { viewModel.sarvamTtsSpeakerGender.value = "Male" },
+                                        onClick = null,
                                         modifier = Modifier.testTag("gender_male")
                                     )
                                     Text(text = "Male Voice", style = MaterialTheme.typography.bodyMedium)
                                 }
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.clickable { viewModel.sarvamTtsSpeakerGender.value = "Female" }
+                                    modifier = Modifier.selectable(selected = ttsGender == "Female", onClick = { viewModel.sarvamTtsSpeakerGender.value = "Female" }, role = Role.RadioButton)
                                 ) {
                                     RadioButton(
                                         selected = ttsGender == "Female",
-                                        onClick = { viewModel.sarvamTtsSpeakerGender.value = "Female" },
+                                        onClick = null,
                                         modifier = Modifier.testTag("gender_female")
                                     )
                                     Text(text = "Female Voice", style = MaterialTheme.typography.bodyMedium)
@@ -591,33 +593,33 @@ fun TranslationScreen(viewModel: TranslationViewModel) {
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable { viewModel.darkThemeConfig.value = "system" }
+                                modifier = Modifier.selectable(selected = darkThemeConfig == "system", onClick = { viewModel.darkThemeConfig.value = "system" }, role = Role.RadioButton)
                             ) {
                                 RadioButton(
                                     selected = darkThemeConfig == "system",
-                                    onClick = { viewModel.darkThemeConfig.value = "system" },
+                                    onClick = null,
                                     modifier = Modifier.testTag("theme_system")
                                 )
                                 Text(text = "System", style = MaterialTheme.typography.bodyMedium)
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable { viewModel.darkThemeConfig.value = "light" }
+                                modifier = Modifier.selectable(selected = darkThemeConfig == "light", onClick = { viewModel.darkThemeConfig.value = "light" }, role = Role.RadioButton)
                             ) {
                                 RadioButton(
                                     selected = darkThemeConfig == "light",
-                                    onClick = { viewModel.darkThemeConfig.value = "light" },
+                                    onClick = null,
                                     modifier = Modifier.testTag("theme_light")
                                 )
                                 Text(text = "Light", style = MaterialTheme.typography.bodyMedium)
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable { viewModel.darkThemeConfig.value = "dark" }
+                                modifier = Modifier.selectable(selected = darkThemeConfig == "dark", onClick = { viewModel.darkThemeConfig.value = "dark" }, role = Role.RadioButton)
                             ) {
                                 RadioButton(
                                     selected = darkThemeConfig == "dark",
-                                    onClick = { viewModel.darkThemeConfig.value = "dark" },
+                                    onClick = null,
                                     modifier = Modifier.testTag("theme_dark")
                                 )
                                 Text(text = "Dark", style = MaterialTheme.typography.bodyMedium)
