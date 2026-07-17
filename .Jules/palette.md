@@ -1,0 +1,3 @@
+## 2024-05-19 - Improved RadioButton Accessibility in Compose
+**Learning:** For Jetpack Compose Radio Button accessibility, using `Modifier.clickable` on a parent `Row` with an active `onClick` on a nested `RadioButton` results in confusing or split accessibility roles for screen readers. The entire touch target should act as a single semantic element.
+**Action:** Use `Modifier.selectable(role = Role.RadioButton)` on the parent `Row` and set the nested `RadioButton`'s `onClick` to `null`. This ensures screen readers correctly identify the entire row's touch target as a selectable radio button.
