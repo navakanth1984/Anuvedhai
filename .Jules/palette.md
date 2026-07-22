@@ -1,0 +1,3 @@
+## 2024-11-20 - Compose RadioButton Accessibility Fix
+**Learning:** Using `Modifier.clickable` on a `Row` that contains a `RadioButton` with its own `onClick` handler causes dual-focus issues for screen readers. The screen reader sees two separate interactive elements instead of one cohesive unit.
+**Action:** Always use `Modifier.selectable(..., role = Role.RadioButton)` on the parent `Row` and set `onClick = null` on the child `RadioButton`. This groups them into a single, accessible interactive element.
